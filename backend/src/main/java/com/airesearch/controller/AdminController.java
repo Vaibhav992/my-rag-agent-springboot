@@ -4,9 +4,11 @@ import com.airesearch.dto.AuditLogFilter;
 import com.airesearch.dto.AuditLogResponse;
 import com.airesearch.dto.ChangeStatusRequest;
 import com.airesearch.dto.PageResponse;
+import com.airesearch.dto.RewrapResponse;
 import com.airesearch.dto.UserResponse;
 import com.airesearch.entity.AuditAction;
 import com.airesearch.security.CurrentUserId;
+import com.airesearch.service.ApiKeyService;
 import com.airesearch.service.AuditService;
 import com.airesearch.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,6 +21,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -32,6 +35,12 @@ public class AdminController {
 
     private final UserService userService;
     private final AuditService auditService;
+    private final ApiKeyService apiKeyService;
+
+    @PostMapping("/api-keys/rewrap")
+    RewrapResponse rewrapApiKeys(@CurrentUserId UUID adminId) {
+        return apiKeyService.rewrapAll(adminId);
+    }
 
     @GetMapping("/users")
     PageResponse<UserResponse> users(

@@ -72,6 +72,20 @@ class AdminAndAuditIT extends IntegrationTest {
     }
 
     @Test
+    void letsOnlyAnAdministratorRewrapApiKeys() {
+        String email = uniqueEmail();
+        registerAndVerify(email);
+        Session user = signIn(email);
+
+        client.post()
+                .uri("/api/v1/admin/api-keys/rewrap")
+                .headers(headers -> headers.setBearerAuth(user.accessToken()))
+                .exchange()
+                .expectStatus()
+                .isForbidden();
+    }
+
+    @Test
     void refusesToChangeOrRemoveAuditEntries() {
         register(uniqueEmail());
 

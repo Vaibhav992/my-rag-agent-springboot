@@ -1,6 +1,7 @@
-package com.airesearch.service;
+package com.airesearch.service.impl;
 
 import com.airesearch.config.EmailProperties;
+import com.airesearch.service.EmailSender;
 import java.net.http.HttpClient;
 import java.time.Duration;
 import java.util.List;

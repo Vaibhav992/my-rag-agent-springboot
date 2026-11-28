@@ -3,6 +3,8 @@ app:
     jwt-secret: dGVzdC1vbmx5LXNpZ25pbmcta2V5LTAxMjM0NTY3ODk=
     secure-cookies: false
     admin-emails: admin@example.test
+  encryption:
+    master-key: dGVzdC1vbmx5LW1hc3Rlci1rZXktMDEyMzQ1Njc4OWE=
   oauth:
     google:
       client-id: test-google-client

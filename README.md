@@ -9,6 +9,7 @@ The project is under construction.
 | Accounts, email verification, JWT sessions, Google and GitHub sign-in | API keys and credits |
 | Roles, rate limiting, audit log | Uploads and indexing |
 | Workspaces, event backbone | Search, chat, agents, frontend |
+| Encrypted user API keys | |
 
 ## Requirements
 
@@ -31,6 +32,7 @@ Copy-Item .env.example .env
 | `DATABASE_MIGRATION_URL` | Neon direct host |
 | `DATABASE_USERNAME`, `DATABASE_PASSWORD` | From Neon |
 | `JWT_SECRET` | 32 random bytes, Base64 |
+| `KEY_ENCRYPTION_MASTER_KEY` | 32 random bytes, Base64. Encrypts stored API keys; never lose it |
 | `ADMIN_EMAILS` | Comma-separated administrator emails |
 | `GOOGLE_*`, `GITHUB_*` | Optional, enables that sign-in |
 | `EMAIL_PROVIDER`, `RESEND_API_KEY` | `resend` and your key, or `smtp` to use the local mail catcher |

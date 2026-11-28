@@ -89,6 +89,10 @@ app:
     max-failed-logins: 5
     lock-duration: 15m
     admin-emails: ${ADMIN_EMAILS:}
+  encryption:
+    master-key: ${KEY_ENCRYPTION_MASTER_KEY}
+    key-version: ${KEY_ENCRYPTION_KEY_VERSION:1}
+    previous-keys: ${KEY_ENCRYPTION_PREVIOUS_KEYS:}
   oauth:
     google:
       client-id: ${GOOGLE_CLIENT_ID:}

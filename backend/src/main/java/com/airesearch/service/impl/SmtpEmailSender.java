@@ -1,6 +1,7 @@
-package com.airesearch.service;
+package com.airesearch.service.impl;
 
 import com.airesearch.config.EmailProperties;
+import com.airesearch.service.EmailSender;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.mail.SimpleMailMessage;

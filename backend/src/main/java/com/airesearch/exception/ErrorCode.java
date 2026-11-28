@@ -5,23 +5,16 @@ import org.springframework.http.HttpStatus;
 public enum ErrorCode {
     VALIDATION_FAILED(HttpStatus.BAD_REQUEST),
     INVALID_TOKEN(HttpStatus.BAD_REQUEST),
-    UNAUTHORIZED(
-            HttpStatus.UNAUTHORIZED),
+    UNAUTHORIZED(HttpStatus.UNAUTHORIZED),
     INVALID_CREDENTIALS(HttpStatus.UNAUTHORIZED),
-    FORBIDDEN(
-            HttpStatus.FORBIDDEN),
+    FORBIDDEN(HttpStatus.FORBIDDEN),
     EMAIL_NOT_VERIFIED(HttpStatus.FORBIDDEN),
-    ACCOUNT_DISABLED(
-            HttpStatus.FORBIDDEN),
+    ACCOUNT_DISABLED(HttpStatus.FORBIDDEN),
     RESOURCE_NOT_FOUND(HttpStatus.NOT_FOUND),
-    CONFLICT(
-            HttpStatus.CONFLICT),
-    BUSINESS_RULE_VIOLATED(
-            HttpStatus.UNPROCESSABLE_CONTENT),
-    RATE_LIMITED(
-            HttpStatus.TOO_MANY_REQUESTS),
-    INTERNAL_ERROR(
-            HttpStatus.INTERNAL_SERVER_ERROR);
+    CONFLICT(HttpStatus.CONFLICT),
+    BUSINESS_RULE_VIOLATED(HttpStatus.UNPROCESSABLE_CONTENT),
+    RATE_LIMITED(HttpStatus.TOO_MANY_REQUESTS),
+    INTERNAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR);
 
     private final HttpStatus status;
 

@@ -1,4 +1,4 @@
-package com.airesearch.service;
+package com.airesearch.service.impl;
 
 import com.airesearch.dto.event.EventEnvelope;
 import com.airesearch.entity.OutboxEvent;
@@ -9,11 +9,11 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.json.JsonMapper;
 
-@Service
+@Component
 @RequiredArgsConstructor
 public class OutboxPublisher {
 

@@ -1,4 +1,4 @@
-package com.airesearch.service;
+package com.airesearch.service.impl;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
