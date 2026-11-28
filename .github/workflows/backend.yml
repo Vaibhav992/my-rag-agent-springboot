@@ -27,4 +27,4 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - run: sh ./mvnw --batch-mode --no-transfer-progress verify
+      - run: mvn --batch-mode --no-transfer-progress verify
