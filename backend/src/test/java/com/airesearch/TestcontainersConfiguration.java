@@ -10,7 +10,7 @@ import org.testcontainers.utility.DockerImageName;
 public class TestcontainersConfiguration {
 
     private static final DockerImageName PGVECTOR_IMAGE =
-            DockerImageName.parse("pgvector/pgvector:pg17").asCompatibleSubstituteFor("postgres");
+            DockerImageName.parse("pgvector/pgvector:pg18").asCompatibleSubstituteFor("postgres");
 
     @Bean
     @ServiceConnection

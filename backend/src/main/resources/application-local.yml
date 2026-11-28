@@ -1,10 +1,6 @@
 spring:
   config:
     import: optional:file:../.env[.properties]
-  datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:airesearch}}
-    username: ${DATABASE_USERNAME:${POSTGRES_USER:airesearch}}
-    password: ${DATABASE_PASSWORD:${POSTGRES_PASSWORD:airesearch}}
 
 logging:
   level:

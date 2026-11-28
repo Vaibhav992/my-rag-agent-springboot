@@ -8,7 +8,8 @@ The project is under construction. The backend foundation is in place; authentic
 
 - JDK 21
 - Maven 3.9
-- Docker, running
+- A Neon PostgreSQL database
+- Docker, running, for tests only
 
 ## Configuration
 
@@ -18,13 +19,9 @@ Copy `.env.example` to `.env` and fill in your values. `.env` is ignored by Git.
 Copy-Item .env.example .env
 ```
 
+Set the database values from your Neon project. `DATABASE_URL` uses the pooled host, `DATABASE_MIGRATION_URL` the direct host. Use a development branch, not production.
+
 ## Run
-
-Start the database:
-
-```powershell
-docker compose -f deploy/compose.yaml up -d --wait
-```
 
 Start the backend:
 
@@ -39,6 +36,8 @@ mvn -f backend/pom.xml spring-boot:run
 
 ## Test
 
+Tests start a temporary PostgreSQL container and never touch the database in `.env`.
+
 ```powershell
 mvn -f backend/pom.xml verify
 ```
@@ -48,5 +47,4 @@ mvn -f backend/pom.xml verify
 | Path | Contains |
 |---|---|
 | `backend/` | Spring Boot application |
-| `deploy/` | Local infrastructure |
 | `.github/workflows/` | Continuous integration |
