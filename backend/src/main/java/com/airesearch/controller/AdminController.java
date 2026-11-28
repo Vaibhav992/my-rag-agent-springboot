@@ -3,6 +3,8 @@ package com.airesearch.controller;
 import com.airesearch.dto.AuditLogFilter;
 import com.airesearch.dto.AuditLogResponse;
 import com.airesearch.dto.ChangeStatusRequest;
+import com.airesearch.dto.CreditBalanceResponse;
+import com.airesearch.dto.GrantCreditsRequest;
 import com.airesearch.dto.PageResponse;
 import com.airesearch.dto.RewrapResponse;
 import com.airesearch.dto.UserResponse;
@@ -10,6 +12,7 @@ import com.airesearch.entity.AuditAction;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.ApiKeyService;
 import com.airesearch.service.AuditService;
+import com.airesearch.service.CreditService;
 import com.airesearch.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -36,6 +39,15 @@ public class AdminController {
     private final UserService userService;
     private final AuditService auditService;
     private final ApiKeyService apiKeyService;
+    private final CreditService creditService;
+
+    @PostMapping("/users/{userId}/credits")
+    CreditBalanceResponse grantCredits(
+            @CurrentUserId UUID adminId,
+            @PathVariable UUID userId,
+            @Valid @RequestBody GrantCreditsRequest request) {
+        return creditService.grant(adminId, userId, request);
+    }
 
     @PostMapping("/api-keys/rewrap")
     RewrapResponse rewrapApiKeys(@CurrentUserId UUID adminId) {

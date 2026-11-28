@@ -3,6 +3,41 @@ app:
     jwt-secret: dGVzdC1vbmx5LXNpZ25pbmcta2V5LTAxMjM0NTY3ODk=
     secure-cookies: false
     admin-emails: admin@example.test
+  credits:
+    signup-grant: 100
+    expiry-interval: 1h
+  pricing:
+    credit-value-usd: 0.001
+    markup: 1.5
+  usage:
+    user-daily-tokens: 50000
+    platform-daily-spend-usd: 1
+  storage:
+    endpoint: http://localhost:1
+    region: us-east-1
+    bucket: test-bucket
+    root-folder: test-root
+    access-key-id: test
+    secret-access-key: test
+  upload:
+    max-file-size: 20MB
+    part-size: 5MB
+    workspace-quota: 50MB
+    cleanup-interval: 1h
+  ai:
+    deepseek:
+      api-key: test-platform-deepseek-key
+    cohere:
+      api-key: test-platform-cohere-key
+  rag:
+    ingestion:
+      pages-per-window: 2
+    retrieval:
+      similarity-threshold: 0.2
+      searches-per-minute: 1000
+  billing:
+    stripe-secret-key: sk_test_placeholder
+    stripe-webhook-secret: whsec_test_secret_for_signatures
   encryption:
     master-key: dGVzdC1vbmx5LW1hc3Rlci1rZXktMDEyMzQ1Njc4OWE=
   oauth:

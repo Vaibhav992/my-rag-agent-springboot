@@ -109,12 +109,6 @@ class ApiKeyIT extends IntegrationTest {
         assertThat(body).contains("apiKey").doesNotContain(malformed);
     }
 
-    private Session newUser() {
-        String email = uniqueEmail();
-        registerAndVerify(email);
-        return signIn(email);
-    }
-
     private RestTestClient.ResponseSpec save(Session user, ApiProvider provider, String key) {
         return client.put()
                 .uri("/api/v1/api-keys/{provider}", provider)

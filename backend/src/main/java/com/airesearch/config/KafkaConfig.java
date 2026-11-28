@@ -26,6 +26,21 @@ public class KafkaConfig {
     }
 
     @Bean
+    NewTopic ingestionTopic(TopicProperties properties) {
+        return topic(Topics.DOCUMENT_INGESTION, properties);
+    }
+
+    @Bean
+    NewTopic documentCleanupTopic(TopicProperties properties) {
+        return topic(Topics.DOCUMENT_CLEANUP, properties);
+    }
+
+    @Bean
+    NewTopic agentRunTopic(TopicProperties properties) {
+        return topic(Topics.AGENT_RUNS, properties);
+    }
+
+    @Bean
     NewTopic deadLetterTopic(TopicProperties properties) {
         return topic(Topics.DEAD_LETTER, properties);
     }

@@ -1,6 +1,7 @@
 package com.airesearch.service.impl;
 
 import com.airesearch.dto.WorkspaceResponse;
+import com.airesearch.dto.event.WorkspaceDeleting;
 import com.airesearch.entity.AuditAction;
 import com.airesearch.entity.User;
 import com.airesearch.entity.Workspace;
@@ -16,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,6 +32,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
     private final WorkspaceMemberRepository members;
     private final WorkspaceMapper workspaceMapper;
     private final AuditService audit;
+    private final ApplicationEventPublisher events;
 
     @Override
     @Transactional
@@ -73,6 +76,7 @@ public class WorkspaceServiceImpl implements WorkspaceService {
     @Transactional
     public void delete(UUID userId, UUID workspaceId) {
         WorkspaceMember membership = requireOwner(userId, workspaceId);
+        events.publishEvent(new WorkspaceDeleting(workspaceId));
         members.delete(membership);
         workspaces.delete(membership.getWorkspace());
         audit.record(AuditAction.WORKSPACE_DELETED, userId, TARGET, workspaceId, Map.of());

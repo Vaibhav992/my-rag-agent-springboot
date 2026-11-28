@@ -79,12 +79,6 @@ class WorkspaceIsolationIT extends IntegrationTest {
         assertThat(workspaces(owner)).hasSize(1);
     }
 
-    private Session newUser() {
-        String email = uniqueEmail();
-        registerAndVerify(email);
-        return signIn(email);
-    }
-
     private List<WorkspaceResponse> workspaces(Session session) {
         return client.get()
                 .uri("/api/v1/workspaces")

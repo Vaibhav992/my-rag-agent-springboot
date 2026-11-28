@@ -6,10 +6,14 @@ The project is under construction.
 
 | Ready | Still to come |
 |---|---|
-| Accounts, email verification, JWT sessions, Google and GitHub sign-in | API keys and credits |
-| Roles, rate limiting, audit log | Uploads and indexing |
-| Workspaces, event backbone | Search, chat, agents, frontend |
-| Encrypted user API keys | |
+| Accounts, email verification, JWT sessions, Google and GitHub sign-in | Compare and study agents |
+| Roles, rate limiting, audit log, workspaces | Admin reports |
+| Encrypted user API keys, credits and spending limits | Frontend |
+| Chunked PDF uploads and background indexing with live progress | Kubernetes and deployment |
+| Notifications in the app and by email | |
+| Search, chat with page citations, confidence check, answer review | |
+| Research agent | |
+| Credit purchases with Stripe | |
 
 ## Requirements
 
@@ -36,6 +40,9 @@ Copy-Item .env.example .env
 | `ADMIN_EMAILS` | Comma-separated administrator emails |
 | `GOOGLE_*`, `GITHUB_*` | Optional, enables that sign-in |
 | `EMAIL_PROVIDER`, `RESEND_API_KEY` | `resend` and your key, or `smtp` to use the local mail catcher |
+| `DEEPSEEK_API_KEY`, `COHERE_API_KEY` | Platform keys for answers and embeddings |
+| `STORAGE_*` | S3-compatible object storage: endpoint, region, bucket and credentials |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Optional, enables credit purchases. Use test keys |
 
 Generate a secret:
 

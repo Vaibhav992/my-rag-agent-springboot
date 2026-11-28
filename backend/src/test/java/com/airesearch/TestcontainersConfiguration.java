@@ -3,7 +3,9 @@ package com.airesearch;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Bean;
+import org.springframework.test.context.DynamicPropertyRegistrar;
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.wait.strategy.Wait;
 import org.testcontainers.kafka.KafkaContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import org.testcontainers.utility.DockerImageName;
@@ -14,6 +16,7 @@ public class TestcontainersConfiguration {
     private static final DockerImageName PGVECTOR_IMAGE = DockerImageName.parse("pgvector/pgvector:pg18")
             .asCompatibleSubstituteFor("postgres");
     private static final int REDIS_PORT = 6379;
+    private static final int S3_PORT = 9090;
 
     @Bean
     @ServiceConnection
@@ -31,5 +34,19 @@ public class TestcontainersConfiguration {
     @ServiceConnection(name = "redis")
     GenericContainer<?> redis() {
         return new GenericContainer<>(DockerImageName.parse("redis:8-alpine")).withExposedPorts(REDIS_PORT);
+    }
+
+    @Bean
+    GenericContainer<?> objectStorage() {
+        return new GenericContainer<>(DockerImageName.parse("adobe/s3mock:4.9.0"))
+                .withExposedPorts(S3_PORT)
+                .waitingFor(Wait.forListeningPort());
+    }
+
+    @Bean
+    DynamicPropertyRegistrar storageEndpoint(GenericContainer<?> objectStorage) {
+        return registry -> registry.add(
+                "app.storage.endpoint",
+                () -> "http://" + objectStorage.getHost() + ":" + objectStorage.getMappedPort(S3_PORT));
     }
 }

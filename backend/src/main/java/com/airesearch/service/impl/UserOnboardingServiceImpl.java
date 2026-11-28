@@ -4,6 +4,7 @@ import com.airesearch.config.SecurityProperties;
 import com.airesearch.entity.AuditAction;
 import com.airesearch.entity.User;
 import com.airesearch.service.AuditService;
+import com.airesearch.service.CreditService;
 import com.airesearch.service.UserOnboardingService;
 import com.airesearch.service.WorkspaceService;
 import lombok.RequiredArgsConstructor;
@@ -16,6 +17,7 @@ public class UserOnboardingServiceImpl implements UserOnboardingService {
 
     private final WorkspaceService workspaces;
     private final AuditService audit;
+    private final CreditService credits;
     private final SecurityProperties properties;
 
     @Override
@@ -26,6 +28,7 @@ public class UserOnboardingServiceImpl implements UserOnboardingService {
             workspaces.createDefaultWorkspace(user);
             audit.record(AuditAction.EMAIL_VERIFIED, user.getId());
         }
+        credits.grantSignupCredits(user.getId());
         if (properties.isAdminEmail(user.getEmail())) {
             user.promoteToAdmin();
         }

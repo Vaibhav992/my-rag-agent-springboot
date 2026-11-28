@@ -47,6 +47,11 @@ spring:
     consumer:
       group-id: ${spring.application.name}
       auto-offset-reset: earliest
+      max-poll-records: 5
+      properties:
+        max.poll.interval.ms: 600000
+    listener:
+      concurrency: 2
   mail:
     host: ${SMTP_HOST:localhost}
     port: ${SMTP_PORT:1025}
@@ -109,6 +114,85 @@ app:
   kafka:
     partitions: 2
     replicas: ${KAFKA_TOPIC_REPLICAS:1}
+  credits:
+    signup-grant: ${SIGNUP_FREE_CREDITS:100}
+    reservation-ttl: 15m
+    expiry-interval: 15m
+  pricing:
+    credit-value-usd: ${CREDIT_VALUE_USD:0.001}
+    markup: ${CREDIT_MARKUP:1.5}
+    models:
+      - name: deepseek-flash
+        input-usd-per-million: 0.30
+        output-usd-per-million: 1.20
+      - name: embed-v5.0-pro
+        input-usd-per-million: 0.12
+        output-usd-per-million: 0
+      - name: embed-v5.0-fast
+        input-usd-per-million: 0.08
+        output-usd-per-million: 0
+  usage:
+    user-daily-tokens: ${USER_DAILY_TOKEN_LIMIT:50000}
+    platform-daily-spend-usd: ${PLATFORM_DAILY_SPEND_LIMIT_USD:1}
+  storage:
+    endpoint: ${STORAGE_ENDPOINT:}
+    region: ${STORAGE_REGION:}
+    bucket: ${STORAGE_BUCKET:}
+    root-folder: ${STORAGE_ROOT_FOLDER:my-rag}
+    access-key-id: ${STORAGE_ACCESS_KEY_ID:}
+    secret-access-key: ${STORAGE_SECRET_ACCESS_KEY:}
+  upload:
+    max-file-size: ${UPLOAD_MAX_FILE_SIZE:200MB}
+    part-size: 16MB
+    workspace-quota: ${UPLOAD_WORKSPACE_QUOTA:1GB}
+    url-ttl: 15m
+    stale-after: 24h
+    cleanup-interval: 1h
+  ai:
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:}
+      base-url: https://api.deepseek.com
+      model: deepseek-flash
+      max-output-tokens: 1024
+    cohere:
+      api-key: ${COHERE_API_KEY:}
+      base-url: https://api.cohere.com
+      document-model: embed-v5.0-pro
+      query-model: embed-v5.0-fast
+      dimensions: 1024
+  rag:
+    ingestion:
+      pages-per-window: 10
+      chunk-tokens: 500
+      max-pages: 2000
+    retrieval:
+      top-k: 8
+      similarity-threshold: ${SIMILARITY_THRESHOLD:0.30}
+      searches-per-minute: 30
+    context:
+      evidence-tokens: 5000
+      history-tokens: 1500
+    verification:
+      threshold: ${ANSWER_CONFIDENCE_THRESHOLD:0.80}
+  agent:
+    max-tool-calls: 8
+    max-input-tokens: 30000
+    max-output-tokens: 4000
+    timeout: 3m
+  billing:
+    stripe-secret-key: ${STRIPE_SECRET_KEY:}
+    stripe-webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+    allow-live-keys: ${STRIPE_ALLOW_LIVE_KEYS:false}
+    currency: ${STRIPE_CURRENCY:usd}
+    packs:
+      - id: starter
+        name: 5,000 credits
+        credits: 5000
+        amount-minor: 500
+      - id: plus
+        name: 12,000 credits
+        credits: 12000
+        amount-minor: 1000
   rate-limit:
     auth-requests: 20
     auth-period: 1m
