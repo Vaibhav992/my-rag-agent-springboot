@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL_SIZE:5}
+      minimum-idle: 0
+      idle-timeout: 60000
+
+management:
+  health:
+    db:
+      enabled: false
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+app:
+  environment: ${APP_ENVIRONMENT:cloud}
