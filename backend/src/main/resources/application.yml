@@ -27,6 +27,33 @@ spring:
     url: ${DATABASE_MIGRATION_URL:${DATABASE_URL:}}
     user: ${DATABASE_USERNAME:}
     password: ${DATABASE_PASSWORD:}
+
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+      timeout: 2s
+      connect-timeout: 2s
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    properties:
+      security.protocol: ${KAFKA_SECURITY_PROTOCOL:PLAINTEXT}
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+        delivery.timeout.ms: 10000
+        request.timeout.ms: 5000
+        max.block.ms: 5000
+    consumer:
+      group-id: ${spring.application.name}
+      auto-offset-reset: earliest
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:1025}
+    properties:
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
   mvc:
     problemdetails:
       enabled: true
@@ -34,7 +61,7 @@ spring:
 server:
   port: ${SERVER_PORT:8080}
   shutdown: graceful
-  forward-headers-strategy: framework
+  forward-headers-strategy: none
   error:
     include-stacktrace: never
 
@@ -48,12 +75,36 @@ management:
       probes:
         enabled: true
       show-details: never
-
-logging:
-  pattern:
-    correlation: "[%X{requestId:-}] "
+  health:
+    mail:
+      enabled: false
 
 app:
-  name: AI Research Assistant
-  description: Chat with your own PDF documents and get cited answers
-  environment: ${APP_ENVIRONMENT:local}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  security:
+    jwt-secret: ${JWT_SECRET}
+    access-token-ttl: 15m
+    refresh-token-ttl: 14d
+    secure-cookies: true
+    max-failed-logins: 5
+    lock-duration: 15m
+    admin-emails: ${ADMIN_EMAILS:}
+  oauth:
+    google:
+      client-id: ${GOOGLE_CLIENT_ID:}
+      client-secret: ${GOOGLE_CLIENT_SECRET:}
+    github:
+      client-id: ${GITHUB_CLIENT_ID:}
+      client-secret: ${GITHUB_CLIENT_SECRET:}
+  email:
+    provider: ${EMAIL_PROVIDER:smtp}
+    from: ${EMAIL_FROM:AI Research Assistant <onboarding@resend.dev>}
+    resend-api-key: ${RESEND_API_KEY:}
+  outbox:
+    sweep-interval: ${OUTBOX_SWEEP_INTERVAL:15m}
+  kafka:
+    partitions: 2
+    replicas: ${KAFKA_TOPIC_REPLICAS:1}
+  rate-limit:
+    auth-requests: 20
+    auth-period: 1m

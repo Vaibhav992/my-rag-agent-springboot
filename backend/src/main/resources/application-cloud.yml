@@ -5,6 +5,9 @@ spring:
       minimum-idle: 0
       idle-timeout: 60000
 
+server:
+  forward-headers-strategy: native
+
 management:
   health:
     db:
@@ -20,6 +23,3 @@ logging:
   structured:
     format:
       console: ecs
-
-app:
-  environment: ${APP_ENVIRONMENT:cloud}

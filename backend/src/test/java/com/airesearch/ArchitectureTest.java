@@ -1,8 +1,5 @@
 package com.airesearch;
 
-import static com.tngtech.archunit.base.DescribedPredicate.not;
-import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_ACCESS_STANDARD_STREAMS;
 import static com.tngtech.archunit.library.GeneralCodingRules.NO_CLASSES_SHOULD_USE_FIELD_INJECTION;
@@ -17,33 +14,32 @@ import com.tngtech.archunit.lang.ArchRule;
 class ArchitectureTest {
 
     @ArchTest
-    static final ArchRule applicationLayerDoesNotDependOnWebLayer = noClasses()
+    static final ArchRule entryPointsGoThroughServices = noClasses()
             .that()
-            .resideInAPackage("..application..")
+            .resideInAnyPackage("com.airesearch.controller..", "com.airesearch.listener..")
             .should()
             .dependOnClassesThat()
-            .resideInAPackage("..web..");
+            .resideInAPackage("com.airesearch.repository..");
 
     @ArchTest
-    static final ArchRule domainLayerDoesNotDependOnOuterLayers = noClasses()
+    static final ArchRule servicesDoNotKnowTheirCallers = noClasses()
             .that()
-            .resideInAPackage("..domain..")
+            .resideInAPackage("com.airesearch.service..")
             .should()
             .dependOnClassesThat()
-            .resideInAnyPackage("..web..", "..application..")
-            .allowEmptyShould(true);
+            .resideInAnyPackage(
+                    "com.airesearch.controller..", "com.airesearch.listener..", "com.airesearch.security..");
 
     @ArchTest
-    static final ArchRule commonDoesNotDependOnFeatures = classes()
+    static final ArchRule repositoriesDoNotDependOnUpperLayers = noClasses()
             .that()
-            .resideInAPackage("com.airesearch.common..")
+            .resideInAPackage("com.airesearch.repository..")
             .should()
-            .onlyDependOnClassesThat(
-                    resideInAPackage("com.airesearch.common..").or(not(resideInAPackage("com.airesearch.."))));
+            .dependOnClassesThat()
+            .resideInAnyPackage("com.airesearch.controller..", "com.airesearch.service..");
 
     @ArchTest
-    static final ArchRule featuresAreFreeOfCycles =
-            slices().matching("com.airesearch.(*)..").should().beFreeOfCycles();
+    static final ArchRule packagesAreFreeOfCycles = slices().matching("com.airesearch.(*)..").should().beFreeOfCycles();
 
     @ArchTest
     static final ArchRule dependenciesAreInjectedThroughConstructors = NO_CLASSES_SHOULD_USE_FIELD_INJECTION;

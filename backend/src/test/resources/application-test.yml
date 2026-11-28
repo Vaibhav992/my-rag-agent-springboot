@@ -1,0 +1,13 @@
+app:
+  security:
+    jwt-secret: dGVzdC1vbmx5LXNpZ25pbmcta2V5LTAxMjM0NTY3ODk=
+    secure-cookies: false
+    admin-emails: admin@example.test
+  oauth:
+    google:
+      client-id: test-google-client
+      client-secret: test-google-secret
+  outbox:
+    sweep-interval: 1h
+  rate-limit:
+    auth-requests: 1000

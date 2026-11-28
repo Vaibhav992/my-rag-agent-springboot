@@ -2,6 +2,10 @@ spring:
   config:
     import: optional:file:../.env[.properties]
 
+app:
+  security:
+    secure-cookies: false
+
 logging:
   level:
     com.airesearch: DEBUG
