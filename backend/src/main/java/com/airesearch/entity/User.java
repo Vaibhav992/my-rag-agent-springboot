@@ -108,7 +108,25 @@ public class User {
         role = UserRole.ADMIN;
     }
 
+    public void demoteToUser() {
+        role = UserRole.USER;
+    }
+
+    public boolean isAdmin() {
+        return role == UserRole.ADMIN;
+    }
+
     public void changeStatus(UserStatus newStatus) {
         status = newStatus;
+    }
+
+    public enum UserRole {
+        USER,
+        ADMIN
+    }
+
+    public enum UserStatus {
+        ACTIVE,
+        DISABLED
     }
 }

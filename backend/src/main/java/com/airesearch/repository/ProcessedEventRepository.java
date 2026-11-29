@@ -1,7 +1,7 @@
 package com.airesearch.repository;
 
 import com.airesearch.entity.ProcessedEvent;
-import com.airesearch.entity.ProcessedEventId;
+import com.airesearch.entity.ProcessedEvent.ProcessedEventId;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;

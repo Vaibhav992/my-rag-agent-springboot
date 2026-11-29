@@ -3,9 +3,9 @@ package com.airesearch;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.airesearch.dto.LoginRequest;
-import com.airesearch.dto.OAuthProfile;
-import com.airesearch.entity.IdentityProvider;
+import com.airesearch.dto.AuthDtos.LoginRequest;
+import com.airesearch.dto.AuthDtos.OAuthProfile;
+import com.airesearch.entity.UserIdentity.IdentityProvider;
 import com.airesearch.exception.ApplicationException;
 import com.airesearch.service.OAuthLoginService;
 import java.net.URI;

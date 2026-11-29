@@ -1,5 +1,6 @@
 package com.airesearch.entity;
 
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -57,4 +58,17 @@ public class ApiKeySecret {
     public void rewrap(EncryptedSecret rewrapped) {
         secret = rewrapped;
     }
+
+    public enum ApiProvider {
+        DEEPSEEK,
+        COHERE
+    }
+
+    @Embeddable
+    public record EncryptedSecret(
+            byte[] ciphertext,
+            byte[] nonce,
+            byte[] wrappedKey,
+            byte[] wrappedKeyNonce,
+            int keyVersion) {}
 }

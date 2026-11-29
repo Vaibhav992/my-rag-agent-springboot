@@ -2,11 +2,12 @@ package com.airesearch;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.airesearch.dto.ChangePasswordRequest;
-import com.airesearch.dto.EmailAddressRequest;
-import com.airesearch.dto.LoginRequest;
-import com.airesearch.dto.ResetPasswordRequest;
-import com.airesearch.dto.TokenRequest;
+import com.airesearch.dto.AuthDtos.ChangePasswordRequest;
+import com.airesearch.dto.AuthDtos.EmailAddressRequest;
+import com.airesearch.dto.AuthDtos.LoginRequest;
+import com.airesearch.dto.AuthDtos.RegisterRequest;
+import com.airesearch.dto.AuthDtos.ResetPasswordRequest;
+import com.airesearch.dto.AuthDtos.TokenRequest;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.client.RestTestClient;
@@ -36,11 +37,16 @@ class AuthFlowIT extends IntegrationTest {
     }
 
     @Test
-    void doesNotRevealThatAnAccountExists() {
+    void tellsAPersonThatTheEmailIsAlreadyRegistered() {
         String email = uniqueEmail();
         registerAndVerify(email);
 
-        register(email.toUpperCase());
+        post("/api/v1/auth/register", new RegisterRequest(email.toUpperCase(), PASSWORD, "Someone Else"))
+                .expectStatus()
+                .isEqualTo(409)
+                .expectBody()
+                .jsonPath("$.code")
+                .isEqualTo("EMAIL_ALREADY_REGISTERED");
 
         assertThat(jdbcClient
                 .sql("SELECT count(*) FROM app_user WHERE email = CAST(:email AS citext)")

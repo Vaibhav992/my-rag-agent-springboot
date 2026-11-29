@@ -1,7 +1,7 @@
 package com.airesearch.repository;
 
 import com.airesearch.entity.Document;
-import com.airesearch.entity.DocumentStatus;
+import com.airesearch.entity.Document.DocumentStatus;
 import jakarta.persistence.LockModeType;
 import java.time.Instant;
 import java.util.Collection;
@@ -30,7 +30,7 @@ public interface DocumentRepository extends JpaRepository<Document, UUID> {
 
     @Query("""
             SELECT COALESCE(SUM(d.sizeBytes), 0) FROM Document d
-            WHERE d.workspaceId = :workspaceId AND d.status <> com.airesearch.entity.DocumentStatus.FAILED
+            WHERE d.workspaceId = :workspaceId AND d.status <> com.airesearch.entity.Document.DocumentStatus.FAILED
             """)
     long storedBytes(UUID workspaceId);
 }

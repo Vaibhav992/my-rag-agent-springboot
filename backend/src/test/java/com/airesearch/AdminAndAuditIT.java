@@ -3,9 +3,10 @@ package com.airesearch;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.airesearch.dto.ChangeStatusRequest;
-import com.airesearch.dto.LoginRequest;
-import com.airesearch.entity.UserStatus;
+import com.airesearch.dto.AdminDtos.ChangeStatusRequest;
+import com.airesearch.dto.AuthDtos.LoginRequest;
+import com.airesearch.entity.User.UserStatus;
+import com.airesearch.service.AdminAccountService;
 import com.airesearch.service.RateLimitService;
 import java.time.Duration;
 import java.util.UUID;
@@ -17,6 +18,9 @@ class AdminAndAuditIT extends IntegrationTest {
 
     @Autowired
     private RateLimitService rateLimitService;
+
+    @Autowired
+    private AdminAccountService adminAccounts;
 
     @Test
     void keepsOrdinaryUsersOutOfAdministration() {
@@ -35,8 +39,7 @@ class AdminAndAuditIT extends IntegrationTest {
 
     @Test
     void letsAnAdministratorReadTheAuditLogAndDisableAUser() {
-        registerAndVerify("admin@example.test");
-        Session admin = signIn("admin@example.test");
+        Session admin = administrator();
         String email = uniqueEmail();
         registerAndVerify(email);
         Session user = signIn(email);
@@ -65,10 +68,49 @@ class AdminAndAuditIT extends IntegrationTest {
                 .expectStatus()
                 .isOk()
                 .expectBody()
+                .jsonPath("$.items[0].actorEmail")
+                .isEqualTo("admin@example.test")
                 .jsonPath("$.items[0].targetId")
                 .isEqualTo(user.userId().toString())
                 .jsonPath("$.items[0].details.status")
                 .isEqualTo("DISABLED");
+    }
+
+    @Test
+    void keepsAdministratorAndUserSignInApart() {
+        Session admin = administrator();
+        String email = uniqueEmail();
+        registerAndVerify(email);
+
+        post("/api/v1/auth/login", new LoginRequest(admin.email(), PASSWORD))
+                .expectStatus()
+                .isForbidden();
+        post("/api/v1/auth/admin/login", new LoginRequest(email, PASSWORD))
+                .expectStatus()
+                .isForbidden();
+    }
+
+    @Test
+    void withdrawsAccessFromAnAdministratorWhoIsNoLongerListed() {
+        String email = uniqueEmail();
+        registerAndVerify(email);
+        Session former = signIn(email);
+        jdbcClient.sql("UPDATE app_user SET role = 'ADMIN' WHERE id = :id")
+                .param("id", former.userId())
+                .update();
+
+        adminAccounts.synchronise();
+
+        assertThat(jdbcClient.sql("SELECT role FROM app_user WHERE id = :id")
+                .param("id", former.userId())
+                .query(String.class)
+                .single()).isEqualTo("USER");
+        client.post()
+                .uri("/api/v1/auth/refresh")
+                .header(HttpHeaders.COOKIE, former.refreshCookie())
+                .exchange()
+                .expectStatus()
+                .isUnauthorized();
     }
 
     @Test

@@ -1,6 +1,6 @@
 package com.airesearch.security;
 
-import com.airesearch.config.RateLimitProperties;
+import com.airesearch.config.SecuritySettings.RateLimitProperties;
 import com.airesearch.exception.ApplicationException;
 import com.airesearch.exception.ErrorCode;
 import com.airesearch.service.RateLimitService;

@@ -1,5 +1,6 @@
 package com.airesearch.config;
 
+import com.airesearch.config.AiSettings.AiProperties;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;

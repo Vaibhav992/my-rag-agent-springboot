@@ -64,4 +64,11 @@ public class CreditPurchase {
         status = finalStatus;
         completedAt = Instant.now();
     }
+
+    public enum PurchaseStatus {
+        PENDING,
+        PAID,
+        EXPIRED,
+        NEEDS_ATTENTION
+    }
 }

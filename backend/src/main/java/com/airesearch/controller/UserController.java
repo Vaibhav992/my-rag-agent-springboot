@@ -1,6 +1,6 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.UserResponse;
+import com.airesearch.dto.AuthDtos.UserResponse;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.UserService;
 import io.swagger.v3.oas.annotations.tags.Tag;

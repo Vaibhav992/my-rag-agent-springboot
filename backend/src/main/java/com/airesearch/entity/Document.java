@@ -131,4 +131,13 @@ public class Document {
     private String abbreviate(String reason) {
         return reason.substring(0, Math.min(reason.length(), MAX_REASON_LENGTH));
     }
+
+    public enum DocumentStatus {
+        UPLOADING,
+        PROCESSING,
+        READY,
+        FAILED,
+        PAUSED_CREDITS,
+        PAUSED_QUOTA
+    }
 }

@@ -94,6 +94,7 @@ app:
     max-failed-logins: 5
     lock-duration: 15m
     admin-emails: ${ADMIN_EMAILS:}
+    admin-password: ${ADMIN_PASSWORD:}
   encryption:
     master-key: ${KEY_ENCRYPTION_MASTER_KEY}
     key-version: ${KEY_ENCRYPTION_KEY_VERSION:1}
@@ -167,7 +168,8 @@ app:
       max-pages: 2000
     retrieval:
       top-k: 8
-      similarity-threshold: ${SIMILARITY_THRESHOLD:0.30}
+      candidates: 20
+      similarity-threshold: ${SIMILARITY_THRESHOLD:0.10}
       searches-per-minute: 30
     context:
       evidence-tokens: 5000
@@ -182,7 +184,6 @@ app:
   billing:
     stripe-secret-key: ${STRIPE_SECRET_KEY:}
     stripe-webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
-    allow-live-keys: ${STRIPE_ALLOW_LIVE_KEYS:false}
     currency: ${STRIPE_CURRENCY:usd}
     packs:
       - id: starter

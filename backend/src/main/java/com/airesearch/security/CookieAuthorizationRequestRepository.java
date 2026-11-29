@@ -1,6 +1,6 @@
 package com.airesearch.security;
 
-import com.airesearch.config.SecurityProperties;
+import com.airesearch.config.SecuritySettings.SecurityProperties;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

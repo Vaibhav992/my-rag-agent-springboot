@@ -1,5 +1,6 @@
 package com.airesearch.entity;
 
+import com.airesearch.entity.ChatMessage.Citation;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -98,5 +99,18 @@ public class AgentRun {
         status = finalStatus;
         failureReason = reason == null ? null : reason.substring(0, Math.min(reason.length(), 300));
         finishedAt = Instant.now();
+    }
+
+    public enum AgentRunStatus {
+        QUEUED,
+        RUNNING,
+        COMPLETED,
+        WITHHELD,
+        FAILED,
+        CANCELLED;
+
+        public boolean isFinished() {
+            return this != QUEUED && this != RUNNING;
+        }
     }
 }

@@ -3,9 +3,9 @@ package com.airesearch;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
-import com.airesearch.dto.event.EmailRequested;
+import com.airesearch.dto.event.Events.EmailRequested;
 import com.airesearch.dto.event.Topics;
-import com.airesearch.entity.TokenPurpose;
+import com.airesearch.entity.VerificationToken.TokenPurpose;
 import com.airesearch.service.OutboxService;
 import java.time.Duration;
 import java.util.ArrayList;

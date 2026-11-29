@@ -1,8 +1,8 @@
 package com.airesearch.security;
 
-import com.airesearch.config.RateLimitProperties;
-import com.airesearch.config.SecurityProperties;
-import com.airesearch.entity.UserRole;
+import com.airesearch.config.SecuritySettings.RateLimitProperties;
+import com.airesearch.config.SecuritySettings.SecurityProperties;
+import com.airesearch.entity.User.UserRole;
 import com.airesearch.exception.ApplicationException;
 import com.airesearch.exception.ErrorCode;
 import com.airesearch.service.AccessTokenService;
@@ -46,6 +46,7 @@ public class SecurityConfig {
             "/api/v1/auth/verify-email",
             "/api/v1/auth/resend-verification",
             "/api/v1/auth/login",
+            "/api/v1/auth/admin/login",
             "/api/v1/auth/refresh",
             "/api/v1/auth/logout",
             "/api/v1/auth/forgot-password",

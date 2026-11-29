@@ -2,7 +2,7 @@ package com.airesearch.security;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.airesearch.config.SecurityProperties;
+import com.airesearch.config.SecuritySettings.SecurityProperties;
 import jakarta.servlet.http.Cookie;
 import java.time.Duration;
 import java.util.List;
@@ -23,7 +23,8 @@ class CookieAuthorizationRequestRepositoryTest {
                     false,
                     5,
                     Duration.ofMinutes(15),
-                    List.of()));
+                    List.of(),
+                    ""));
 
     private final OAuth2AuthorizationRequest authorizationRequest = OAuth2AuthorizationRequest.authorizationCode()
             .authorizationUri("https://provider.test/authorize")

@@ -1,6 +1,6 @@
 package com.airesearch.security;
 
-import com.airesearch.config.SecurityProperties;
+import com.airesearch.config.SecuritySettings.SecurityProperties;
 import java.time.Duration;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseCookie;

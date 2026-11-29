@@ -71,4 +71,15 @@ public class ProviderUsage {
         this.creditsCharged = creditsCharged;
         this.createdAt = Instant.now();
     }
+
+    public enum UsageOutcome {
+        DELIVERED,
+        WITHHELD,
+        FAILED
+    }
+
+    public enum KeySource {
+        PLATFORM,
+        OWN
+    }
 }

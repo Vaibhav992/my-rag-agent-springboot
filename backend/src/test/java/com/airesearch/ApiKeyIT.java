@@ -2,9 +2,9 @@ package com.airesearch;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.airesearch.dto.ApiKeyResponse;
-import com.airesearch.dto.SaveApiKeyRequest;
-import com.airesearch.entity.ApiProvider;
+import com.airesearch.dto.BillingDtos.ApiKeyResponse;
+import com.airesearch.dto.BillingDtos.SaveApiKeyRequest;
+import com.airesearch.entity.ApiKeySecret.ApiProvider;
 import com.airesearch.service.ApiKeyService;
 import java.util.List;
 import java.util.UUID;

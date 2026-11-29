@@ -10,6 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.UUID;
 import lombok.AccessLevel;
@@ -57,5 +58,20 @@ public class VerificationToken {
 
     public void consume() {
         consumedAt = Instant.now();
+    }
+
+    public enum TokenPurpose {
+        EMAIL_VERIFICATION(Duration.ofHours(24)),
+        PASSWORD_RESET(Duration.ofMinutes(30));
+
+        private final Duration lifetime;
+
+        TokenPurpose(Duration lifetime) {
+            this.lifetime = lifetime;
+        }
+
+        public Duration lifetime() {
+            return lifetime;
+        }
     }
 }

@@ -1,8 +1,8 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.NotificationResponse;
+import com.airesearch.dto.NotificationDtos.NotificationResponse;
+import com.airesearch.dto.NotificationDtos.UnreadCountResponse;
 import com.airesearch.dto.PageResponse;
-import com.airesearch.dto.UnreadCountResponse;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.LiveEventService;
 import com.airesearch.service.NotificationService;

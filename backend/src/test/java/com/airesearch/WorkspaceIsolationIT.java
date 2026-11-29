@@ -2,8 +2,8 @@ package com.airesearch;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.airesearch.dto.WorkspaceRequest;
-import com.airesearch.dto.WorkspaceResponse;
+import com.airesearch.dto.WorkspaceDtos.WorkspaceRequest;
+import com.airesearch.dto.WorkspaceDtos.WorkspaceResponse;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;

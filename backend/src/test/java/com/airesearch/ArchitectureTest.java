@@ -33,28 +33,13 @@ class ArchitectureTest {
                     "com.airesearch.controller..", "com.airesearch.listener..", "com.airesearch.security..");
 
     @ArchTest
-    static final ArchRule serviceImplementationsAreUsedOnlyThroughTheirInterfaces = noClasses()
-            .that()
-            .resideOutsideOfPackage("com.airesearch.service.impl..")
-            .should()
-            .dependOnClassesThat()
-            .resideInAPackage("com.airesearch.service.impl..");
-
-    @ArchTest
-    static final ArchRule theServicePackageHoldsOnlyContracts = classes()
-            .that()
-            .resideInAPackage("com.airesearch.service")
-            .should()
-            .beInterfaces();
-
-    @ArchTest
-    static final ArchRule serviceClassesAreNamedAsImplementations = classes()
+    static final ArchRule servicesLiveInTheServicePackage = classes()
             .that()
             .areAnnotatedWith(Service.class)
             .should()
-            .resideInAPackage("com.airesearch.service.impl")
+            .resideInAPackage("com.airesearch.service")
             .andShould()
-            .haveSimpleNameEndingWith("Impl");
+            .haveSimpleNameEndingWith("Service");
 
     @ArchTest
     static final ArchRule repositoriesDoNotDependOnUpperLayers = noClasses()

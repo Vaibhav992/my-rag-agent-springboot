@@ -1,7 +1,7 @@
 package com.airesearch.repository;
 
 import com.airesearch.entity.ApiKeySecret;
-import com.airesearch.entity.ApiProvider;
+import com.airesearch.entity.ApiKeySecret.ApiProvider;
 import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;

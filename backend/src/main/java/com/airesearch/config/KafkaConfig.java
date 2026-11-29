@@ -1,5 +1,6 @@
 package com.airesearch.config;
 
+import com.airesearch.config.PlatformSettings.TopicProperties;
 import com.airesearch.dto.event.Topics;
 import org.apache.kafka.clients.admin.NewTopic;
 import org.apache.kafka.common.TopicPartition;

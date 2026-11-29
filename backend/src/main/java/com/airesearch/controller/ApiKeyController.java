@@ -1,8 +1,8 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.ApiKeyResponse;
-import com.airesearch.dto.SaveApiKeyRequest;
-import com.airesearch.entity.ApiProvider;
+import com.airesearch.dto.BillingDtos.ApiKeyResponse;
+import com.airesearch.dto.BillingDtos.SaveApiKeyRequest;
+import com.airesearch.entity.ApiKeySecret.ApiProvider;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.ApiKeyService;
 import io.swagger.v3.oas.annotations.tags.Tag;

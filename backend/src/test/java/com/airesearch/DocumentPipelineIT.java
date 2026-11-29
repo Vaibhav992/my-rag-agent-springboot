@@ -3,13 +3,13 @@ package com.airesearch;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
-import com.airesearch.dto.InitiateUploadRequest;
-import com.airesearch.dto.InitiateUploadResponse;
-import com.airesearch.dto.SaveApiKeyRequest;
-import com.airesearch.dto.SearchRequestBody;
-import com.airesearch.dto.UnreadCountResponse;
-import com.airesearch.dto.UploadedPart;
-import com.airesearch.entity.DocumentStatus;
+import com.airesearch.dto.BillingDtos.SaveApiKeyRequest;
+import com.airesearch.dto.DocumentDtos.InitiateUploadRequest;
+import com.airesearch.dto.DocumentDtos.InitiateUploadResponse;
+import com.airesearch.dto.DocumentDtos.SearchRequestBody;
+import com.airesearch.dto.DocumentDtos.UploadedPart;
+import com.airesearch.dto.NotificationDtos.UnreadCountResponse;
+import com.airesearch.entity.Document.DocumentStatus;
 import com.airesearch.service.CreditService;
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -79,6 +79,27 @@ class DocumentPipelineIT extends DocumentTest {
                 .expectBody()
                 .jsonPath("$[0].page")
                 .isEqualTo(1);
+    }
+
+    @Test
+    void findsAPageByItsWordsWhenMeaningScoresAreLow() throws Exception {
+        Session user = newUser();
+        UUID workspaceId = workspaceOf(user);
+        UUID documentId = upload(user, workspaceId, pdf(REACTOR_PAGES, 0));
+        awaitStatus(user, workspaceId, documentId, DocumentStatus.READY);
+
+        send(user, "/api/v1/workspaces/{id}/search", new SearchRequestBody("inspecting turbines", null), workspaceId)
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$[0].page")
+                .isEqualTo(3);
+        send(user, "/api/v1/workspaces/{id}/search", new SearchRequestBody("croissant bakeries", null), workspaceId)
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.length()")
+                .isEqualTo(0);
     }
 
     @Test

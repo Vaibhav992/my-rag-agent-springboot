@@ -55,4 +55,12 @@ public class Notification {
             readAt = Instant.now();
         }
     }
+
+    public enum NotificationType {
+        DOCUMENT_READY,
+        DOCUMENT_FAILED,
+        DOCUMENT_PAUSED,
+        AGENT_RUN_FINISHED,
+        CREDITS_PURCHASED
+    }
 }

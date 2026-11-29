@@ -1,7 +1,7 @@
 package com.airesearch.repository;
 
-import com.airesearch.entity.IdentityProvider;
 import com.airesearch.entity.UserIdentity;
+import com.airesearch.entity.UserIdentity.IdentityProvider;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;

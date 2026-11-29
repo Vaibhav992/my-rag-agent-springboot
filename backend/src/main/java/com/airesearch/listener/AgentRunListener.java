@@ -1,7 +1,7 @@
 package com.airesearch.listener;
 
-import com.airesearch.dto.event.AgentRunRequested;
 import com.airesearch.dto.event.EventEnvelope;
+import com.airesearch.dto.event.Events.AgentRunRequested;
 import com.airesearch.dto.event.Topics;
 import com.airesearch.service.AgentRunService;
 import lombok.RequiredArgsConstructor;

@@ -1,13 +1,13 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.ChangePasswordRequest;
-import com.airesearch.dto.EmailAddressRequest;
-import com.airesearch.dto.LoginRequest;
-import com.airesearch.dto.RegisterRequest;
-import com.airesearch.dto.ResetPasswordRequest;
-import com.airesearch.dto.SessionTokens;
-import com.airesearch.dto.TokenRequest;
-import com.airesearch.dto.TokenResponse;
+import com.airesearch.dto.AuthDtos.ChangePasswordRequest;
+import com.airesearch.dto.AuthDtos.EmailAddressRequest;
+import com.airesearch.dto.AuthDtos.LoginRequest;
+import com.airesearch.dto.AuthDtos.RegisterRequest;
+import com.airesearch.dto.AuthDtos.ResetPasswordRequest;
+import com.airesearch.dto.AuthDtos.SessionTokens;
+import com.airesearch.dto.AuthDtos.TokenRequest;
+import com.airesearch.dto.AuthDtos.TokenResponse;
 import com.airesearch.exception.ApplicationException;
 import com.airesearch.exception.ErrorCode;
 import com.airesearch.security.CurrentUserId;
@@ -59,6 +59,11 @@ public class AuthController {
     @PostMapping("/login")
     ResponseEntity<TokenResponse> login(@Valid @RequestBody LoginRequest request) {
         return withRefreshCookie(authService.login(request));
+    }
+
+    @PostMapping("/admin/login")
+    ResponseEntity<TokenResponse> adminLogin(@Valid @RequestBody LoginRequest request) {
+        return withRefreshCookie(authService.adminLogin(request));
     }
 
     @PostMapping("/refresh")

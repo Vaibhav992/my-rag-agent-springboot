@@ -3,17 +3,16 @@ package com.airesearch;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
-import com.airesearch.dto.AgentRunResponse;
-import com.airesearch.dto.AnswerResponse;
-import com.airesearch.dto.AskRequest;
-import com.airesearch.dto.ChatSummary;
-import com.airesearch.dto.CreateChatRequest;
-import com.airesearch.dto.ReviewRequest;
-import com.airesearch.dto.StartAgentRunRequest;
-import com.airesearch.entity.AgentRunStatus;
-import com.airesearch.entity.AnswerStatus;
-import com.airesearch.entity.DocumentStatus;
-import com.airesearch.entity.ReviewLabel;
+import com.airesearch.dto.AdminStats;
+import com.airesearch.dto.AgentDtos.AgentRunResponse;
+import com.airesearch.dto.AgentDtos.StartAgentRunRequest;
+import com.airesearch.dto.ChatDtos.AnswerResponse;
+import com.airesearch.dto.ChatDtos.AskRequest;
+import com.airesearch.dto.ChatDtos.ChatSummary;
+import com.airesearch.dto.ChatDtos.CreateChatRequest;
+import com.airesearch.entity.AgentRun.AgentRunStatus;
+import com.airesearch.entity.ChatMessage.AnswerStatus;
+import com.airesearch.entity.Document.DocumentStatus;
 import com.airesearch.service.CreditService;
 import java.time.Duration;
 import java.util.List;
@@ -44,6 +43,10 @@ class ChatAndAgentIT extends DocumentTest {
         });
         assertThat(answer.confidence()).isGreaterThanOrEqualTo(new java.math.BigDecimal("0.8"));
         assertThat(answer.creditsCharged()).isPositive();
+        assertThat(jdbcClient.sql("SELECT confidence FROM chat_message WHERE id = :id")
+                .param("id", answer.messageId())
+                .query(java.math.BigDecimal.class)
+                .single()).isEqualByComparingTo(answer.confidence());
         assertThat(credits.balance(library.user().userId()).available()).isEqualTo(before - answer.creditsCharged());
     }
 
@@ -75,25 +78,23 @@ class ChatAndAgentIT extends DocumentTest {
     }
 
     @Test
-    void lettingAdministratorsReviewWithheldAnswers() throws Exception {
+    void showsAdministratorsNumbersButNoAnswers() throws Exception {
         Library library = library();
+        ask(library, "What cooled the reactor, liquid sodium?");
         ask(library, "Is the reactor cooled by liquid sodium? LOWCONF");
         Session admin = administrator();
-        UUID interactionId = jdbcClient.sql("SELECT id FROM ai_interaction WHERE user_id = :id")
-                .param("id", library.user().userId())
-                .query(UUID.class)
-                .single();
 
-        send(admin, "/api/v1/admin/reviews/{id}", new ReviewRequest(ReviewLabel.CORRECTLY_WITHHELD), interactionId)
-                .expectStatus()
-                .isOk()
-                .expectBody()
-                .jsonPath("$.reviewLabel")
-                .isEqualTo("CORRECTLY_WITHHELD")
-                .jsonPath("$.answer")
-                .isNotEmpty();
+        String stats = get(admin, "/api/v1/admin/stats", String.class);
+
+        assertThat(stats)
+                .contains("\"delivered\"", "\"withheld\"", "\"platformCostUsd\"", "\"daily\"")
+                .doesNotContain("sodium", "reactor");
+        AdminStats parsed = get(admin, "/api/v1/admin/stats", AdminStats.class);
+        assertThat(parsed.answers().delivered()).isPositive();
+        assertThat(parsed.answers().withheld()).isPositive();
+        assertThat(parsed.users().total()).isPositive();
         client.get()
-                .uri("/api/v1/admin/reviews")
+                .uri("/api/v1/admin/stats")
                 .headers(headers -> headers.setBearerAuth(library.user().accessToken()))
                 .exchange()
                 .expectStatus()

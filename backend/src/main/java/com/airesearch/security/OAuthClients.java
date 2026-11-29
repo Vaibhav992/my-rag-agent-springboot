@@ -1,6 +1,6 @@
 package com.airesearch.security;
 
-import com.airesearch.config.OAuthProperties;
+import com.airesearch.config.SecuritySettings.OAuthProperties;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;

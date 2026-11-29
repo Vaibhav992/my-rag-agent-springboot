@@ -17,8 +17,6 @@ public record BillingProperties(
 
         String stripeWebhookSecret,
 
-        boolean allowLiveKeys,
-
         @NotBlank @Pattern(regexp = "[a-z]{3}") String currency,
 
         @NotEmpty List<@Valid CreditPack> packs) {
@@ -27,8 +25,8 @@ public record BillingProperties(
         boolean live = StringUtils.hasText(stripeSecretKey)
                 && !stripeSecretKey.startsWith("sk_test_")
                 && !stripeSecretKey.startsWith("rk_test_");
-        if (live && !allowLiveKeys) {
-            throw new IllegalStateException("Only Stripe test keys are accepted unless live keys are allowed");
+        if (live) {
+            throw new IllegalStateException("Only Stripe test keys are accepted");
         }
     }
 

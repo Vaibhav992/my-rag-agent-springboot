@@ -1,8 +1,8 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.AgentRunResponse;
-import com.airesearch.dto.AgentStepResponse;
-import com.airesearch.dto.StartAgentRunRequest;
+import com.airesearch.dto.AgentDtos.AgentRunResponse;
+import com.airesearch.dto.AgentDtos.AgentStepResponse;
+import com.airesearch.dto.AgentDtos.StartAgentRunRequest;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.AgentRunService;
 import io.swagger.v3.oas.annotations.tags.Tag;

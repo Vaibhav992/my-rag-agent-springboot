@@ -1,7 +1,7 @@
 package com.airesearch.repository;
 
 import com.airesearch.entity.AgentRun;
-import com.airesearch.entity.AgentRunStatus;
+import com.airesearch.entity.AgentRun.AgentRunStatus;
 import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;

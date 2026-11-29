@@ -6,14 +6,14 @@ The project is under construction.
 
 | Ready | Still to come |
 |---|---|
-| Accounts, email verification, JWT sessions, Google and GitHub sign-in | Compare and study agents |
-| Roles, rate limiting, audit log, workspaces | Admin reports |
-| Encrypted user API keys, credits and spending limits | Frontend |
-| Chunked PDF uploads and background indexing with live progress | Kubernetes and deployment |
-| Notifications in the app and by email | |
-| Search, chat with page citations, confidence check, answer review | |
+| Sign-up, email verification, password reset, JWT sessions, Google and GitHub sign-in | |
+| Workspaces, rate limiting, audit log, admin statistics | Docker and deployment |
+| Encrypted user API keys, credits and spending limits | |
+| Chunked PDF uploads, background indexing, live progress and notifications | |
+| Search, chat with page citations, confidence check | |
 | Research agent | |
-| Credit purchases with Stripe | |
+| Credit purchases in Stripe test mode | |
+| Web app: home, sign-in, documents, chat, agent, billing and admin | |
 
 ## Requirements
 
@@ -72,6 +72,20 @@ mvn -f backend/pom.xml spring-boot:run
 | http://localhost:8080/actuator/health | Health |
 | http://localhost:8025 | Emails, when `EMAIL_PROVIDER=smtp` |
 
+## Web app
+
+Needs Node.js 24. With the backend running:
+
+```powershell
+npm --prefix frontend install
+```
+
+```powershell
+npm --prefix frontend run dev
+```
+
+Open http://localhost:5173.
+
 ## Test
 
 Tests start temporary containers and never touch the services in `.env`.
@@ -85,5 +99,6 @@ mvn -f backend/pom.xml verify
 | Path | Contains |
 |---|---|
 | `backend/` | Spring Boot application |
+| `frontend/` | React web app |
 | `deploy/` | Local infrastructure |
 | `.github/workflows/` | Continuous integration |

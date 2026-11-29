@@ -1,7 +1,7 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.CreditBalanceResponse;
-import com.airesearch.dto.LedgerEntryResponse;
+import com.airesearch.dto.BillingDtos.CreditBalanceResponse;
+import com.airesearch.dto.BillingDtos.LedgerEntryResponse;
 import com.airesearch.dto.PageResponse;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.CreditService;

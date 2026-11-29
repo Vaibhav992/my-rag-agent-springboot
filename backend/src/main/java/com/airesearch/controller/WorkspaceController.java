@@ -1,7 +1,7 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.WorkspaceRequest;
-import com.airesearch.dto.WorkspaceResponse;
+import com.airesearch.dto.WorkspaceDtos.WorkspaceRequest;
+import com.airesearch.dto.WorkspaceDtos.WorkspaceResponse;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.WorkspaceService;
 import io.swagger.v3.oas.annotations.tags.Tag;

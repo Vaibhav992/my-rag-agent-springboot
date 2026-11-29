@@ -37,16 +37,16 @@ public class TestcontainersConfiguration {
     }
 
     @Bean
-    GenericContainer<?> objectStorage() {
+    GenericContainer<?> storageEmulator() {
         return new GenericContainer<>(DockerImageName.parse("adobe/s3mock:4.9.0"))
                 .withExposedPorts(S3_PORT)
                 .waitingFor(Wait.forListeningPort());
     }
 
     @Bean
-    DynamicPropertyRegistrar storageEndpoint(GenericContainer<?> objectStorage) {
+    DynamicPropertyRegistrar storageEndpoint(GenericContainer<?> storageEmulator) {
         return registry -> registry.add(
                 "app.storage.endpoint",
-                () -> "http://" + objectStorage.getHost() + ":" + objectStorage.getMappedPort(S3_PORT));
+                () -> "http://" + storageEmulator.getHost() + ":" + storageEmulator.getMappedPort(S3_PORT));
     }
 }

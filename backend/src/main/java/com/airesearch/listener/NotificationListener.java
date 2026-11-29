@@ -1,8 +1,8 @@
 package com.airesearch.listener;
 
-import com.airesearch.dto.event.EmailRequested;
 import com.airesearch.dto.event.EventEnvelope;
-import com.airesearch.dto.event.NotificationRequested;
+import com.airesearch.dto.event.Events.EmailRequested;
+import com.airesearch.dto.event.Events.NotificationRequested;
 import com.airesearch.dto.event.Topics;
 import com.airesearch.service.AccountEmailService;
 import com.airesearch.service.IdempotentEventProcessor;

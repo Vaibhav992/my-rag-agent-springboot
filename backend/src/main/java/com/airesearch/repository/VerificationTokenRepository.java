@@ -1,7 +1,7 @@
 package com.airesearch.repository;
 
-import com.airesearch.entity.TokenPurpose;
 import com.airesearch.entity.VerificationToken;
+import com.airesearch.entity.VerificationToken.TokenPurpose;
 import jakarta.persistence.LockModeType;
 import java.time.Instant;
 import java.util.Optional;

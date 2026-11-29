@@ -62,4 +62,11 @@ public class CreditReservation {
         status = finalStatus;
         closedAt = Instant.now();
     }
+
+    public enum ReservationStatus {
+        HELD,
+        SETTLED,
+        RELEASED,
+        EXPIRED
+    }
 }

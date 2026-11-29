@@ -1,7 +1,7 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.Passage;
-import com.airesearch.dto.SearchRequestBody;
+import com.airesearch.dto.DocumentDtos.Passage;
+import com.airesearch.dto.DocumentDtos.SearchRequestBody;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.RetrievalService;
 import io.swagger.v3.oas.annotations.tags.Tag;

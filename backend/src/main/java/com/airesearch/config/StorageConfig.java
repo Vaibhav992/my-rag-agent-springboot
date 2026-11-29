@@ -1,5 +1,6 @@
 package com.airesearch.config;
 
+import com.airesearch.config.StorageSettings.StorageProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;

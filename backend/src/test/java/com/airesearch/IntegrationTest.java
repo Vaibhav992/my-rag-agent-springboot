@@ -6,12 +6,12 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mockingDetails;
 import static org.mockito.Mockito.when;
 
-import com.airesearch.dto.EmbeddingPurpose;
-import com.airesearch.dto.Embeddings;
-import com.airesearch.dto.LoginRequest;
-import com.airesearch.dto.RegisterRequest;
-import com.airesearch.dto.TokenRequest;
-import com.airesearch.dto.TokenResponse;
+import com.airesearch.dto.AuthDtos.LoginRequest;
+import com.airesearch.dto.AuthDtos.RegisterRequest;
+import com.airesearch.dto.AuthDtos.TokenRequest;
+import com.airesearch.dto.AuthDtos.TokenResponse;
+import com.airesearch.dto.DocumentDtos.EmbeddingPurpose;
+import com.airesearch.dto.DocumentDtos.Embeddings;
 import com.airesearch.fakes.FakeAi;
 import com.airesearch.service.ChatModelFactory;
 import com.airesearch.service.EmbeddingService;
@@ -112,6 +112,10 @@ public abstract class IntegrationTest {
         return session(post("/api/v1/auth/login", new LoginRequest(email, PASSWORD)));
     }
 
+    protected Session adminSignIn(String email) {
+        return session(post("/api/v1/auth/admin/login", new LoginRequest(email, PASSWORD)));
+    }
+
     protected Session newUser() {
         String email = uniqueEmail();
         registerAndVerify(email);
@@ -127,7 +131,7 @@ public abstract class IntegrationTest {
         if (!exists) {
             registerAndVerify(email);
         }
-        return signIn(email);
+        return adminSignIn(email);
     }
 
     protected Session session(RestTestClient.ResponseSpec response) {

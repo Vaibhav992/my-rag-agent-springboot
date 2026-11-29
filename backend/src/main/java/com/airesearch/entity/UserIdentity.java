@@ -45,4 +45,9 @@ public class UserIdentity {
         identity.createdAt = Instant.now();
         return identity;
     }
+
+    public enum IdentityProvider {
+        GOOGLE,
+        GITHUB
+    }
 }

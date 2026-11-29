@@ -1,12 +1,12 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.DocumentResponse;
-import com.airesearch.dto.DownloadResponse;
-import com.airesearch.dto.InitiateUploadRequest;
-import com.airesearch.dto.InitiateUploadResponse;
-import com.airesearch.dto.PartUrl;
-import com.airesearch.dto.PartUrlsRequest;
-import com.airesearch.dto.UploadedPart;
+import com.airesearch.dto.DocumentDtos.DocumentResponse;
+import com.airesearch.dto.DocumentDtos.DownloadResponse;
+import com.airesearch.dto.DocumentDtos.InitiateUploadRequest;
+import com.airesearch.dto.DocumentDtos.InitiateUploadResponse;
+import com.airesearch.dto.DocumentDtos.PartUrl;
+import com.airesearch.dto.DocumentDtos.PartUrlsRequest;
+import com.airesearch.dto.DocumentDtos.UploadedPart;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.DocumentService;
 import io.swagger.v3.oas.annotations.tags.Tag;

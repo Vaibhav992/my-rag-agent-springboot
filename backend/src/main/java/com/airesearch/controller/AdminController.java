@@ -1,15 +1,17 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.AuditLogFilter;
-import com.airesearch.dto.AuditLogResponse;
-import com.airesearch.dto.ChangeStatusRequest;
-import com.airesearch.dto.CreditBalanceResponse;
-import com.airesearch.dto.GrantCreditsRequest;
+import com.airesearch.dto.AdminDtos.AuditLogFilter;
+import com.airesearch.dto.AdminDtos.AuditLogResponse;
+import com.airesearch.dto.AdminDtos.ChangeStatusRequest;
+import com.airesearch.dto.AdminDtos.RewrapResponse;
+import com.airesearch.dto.AdminStats;
+import com.airesearch.dto.AuthDtos.UserResponse;
+import com.airesearch.dto.BillingDtos.CreditBalanceResponse;
+import com.airesearch.dto.BillingDtos.GrantCreditsRequest;
 import com.airesearch.dto.PageResponse;
-import com.airesearch.dto.RewrapResponse;
-import com.airesearch.dto.UserResponse;
 import com.airesearch.entity.AuditAction;
 import com.airesearch.security.CurrentUserId;
+import com.airesearch.service.AdminStatsService;
 import com.airesearch.service.ApiKeyService;
 import com.airesearch.service.AuditService;
 import com.airesearch.service.CreditService;
@@ -36,10 +38,17 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AdminController {
 
+    private final AdminStatsService adminStatsService;
     private final UserService userService;
     private final AuditService auditService;
     private final ApiKeyService apiKeyService;
     private final CreditService creditService;
+
+    @GetMapping("/stats")
+    AdminStats stats(
+            @CurrentUserId UUID adminId, @RequestParam(defaultValue = "30") @Min(1) @Max(365) int days) {
+        return adminStatsService.collect(adminId, days);
+    }
 
     @PostMapping("/users/{userId}/credits")
     CreditBalanceResponse grantCredits(

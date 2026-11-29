@@ -49,4 +49,9 @@ public class WorkspaceMember {
     public boolean isOwner() {
         return role == WorkspaceRole.OWNER;
     }
+
+    public enum WorkspaceRole {
+        OWNER,
+        MEMBER
+    }
 }

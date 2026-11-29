@@ -7,6 +7,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -39,14 +40,19 @@ public class ChatMessage {
     @JdbcTypeCode(SqlTypes.JSON)
     private List<Citation> citations;
 
+    private BigDecimal confidence;
+
     private Instant createdAt;
 
     public static ChatMessage question(UUID chatId, AnswerStatus status, String content, Instant askedAt) {
         return create(chatId, MessageRole.USER, status, content, List.of(), askedAt);
     }
 
-    public static ChatMessage answer(UUID chatId, AnswerStatus status, String content, List<Citation> citations) {
-        return create(chatId, MessageRole.ASSISTANT, status, content, citations, Instant.now());
+    public static ChatMessage answer(
+            UUID chatId, AnswerStatus status, String content, List<Citation> citations, BigDecimal confidence) {
+        ChatMessage message = create(chatId, MessageRole.ASSISTANT, status, content, citations, Instant.now());
+        message.confidence = confidence;
+        return message;
     }
 
     private static ChatMessage create(
@@ -65,4 +71,18 @@ public class ChatMessage {
         message.createdAt = createdAt;
         return message;
     }
+
+    public enum AnswerStatus {
+        DELIVERED,
+        REFUSED,
+        WITHHELD,
+        FAILED
+    }
+
+    public enum MessageRole {
+        USER,
+        ASSISTANT
+    }
+
+    public record Citation(int number, UUID documentId, String fileName, int page, String excerpt, double score) {}
 }

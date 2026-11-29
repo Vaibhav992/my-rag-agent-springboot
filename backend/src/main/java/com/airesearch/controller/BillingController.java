@@ -1,9 +1,9 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.CheckoutRequest;
-import com.airesearch.dto.CheckoutResponse;
-import com.airesearch.dto.CreditPackResponse;
-import com.airesearch.dto.PurchaseResponse;
+import com.airesearch.dto.BillingDtos.CheckoutRequest;
+import com.airesearch.dto.BillingDtos.CheckoutResponse;
+import com.airesearch.dto.BillingDtos.CreditPackResponse;
+import com.airesearch.dto.BillingDtos.PurchaseResponse;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.BillingService;
 import io.swagger.v3.oas.annotations.tags.Tag;

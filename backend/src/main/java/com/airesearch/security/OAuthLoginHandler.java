@@ -1,9 +1,9 @@
 package com.airesearch.security;
 
-import com.airesearch.config.AppProperties;
-import com.airesearch.dto.OAuthProfile;
-import com.airesearch.dto.SessionTokens;
-import com.airesearch.entity.IdentityProvider;
+import com.airesearch.config.PlatformSettings.AppProperties;
+import com.airesearch.dto.AuthDtos.OAuthProfile;
+import com.airesearch.dto.AuthDtos.SessionTokens;
+import com.airesearch.entity.UserIdentity.IdentityProvider;
 import com.airesearch.exception.ApplicationException;
 import com.airesearch.service.OAuthLoginService;
 import jakarta.servlet.http.HttpServletRequest;

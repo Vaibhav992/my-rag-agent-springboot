@@ -1,9 +1,11 @@
 package com.airesearch.entity;
 
+import jakarta.persistence.Embeddable;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.UUID;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -18,4 +20,7 @@ public class ProcessedEvent {
     private ProcessedEventId id;
 
     private Instant processedAt;
+
+    @Embeddable
+    public record ProcessedEventId(String consumer, UUID eventId) {}
 }

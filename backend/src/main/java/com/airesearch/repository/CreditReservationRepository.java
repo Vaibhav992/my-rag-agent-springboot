@@ -1,7 +1,7 @@
 package com.airesearch.repository;
 
 import com.airesearch.entity.CreditReservation;
-import com.airesearch.entity.ReservationStatus;
+import com.airesearch.entity.CreditReservation.ReservationStatus;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
@@ -18,7 +18,7 @@ public interface CreditReservationRepository extends JpaRepository<CreditReserva
 
     @Query("""
             SELECT COALESCE(SUM(r.amount), 0) FROM CreditReservation r
-            WHERE r.userId = :userId AND r.status = com.airesearch.entity.ReservationStatus.HELD
+            WHERE r.userId = :userId AND r.status = com.airesearch.entity.CreditReservation.ReservationStatus.HELD
             """)
     long sumHeld(UUID userId);
 }

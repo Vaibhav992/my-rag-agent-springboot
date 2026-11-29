@@ -3,12 +3,12 @@ package com.airesearch;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.airesearch.dto.CreditBalanceResponse;
-import com.airesearch.dto.GrantCreditsRequest;
-import com.airesearch.dto.MeteredOperation;
-import com.airesearch.dto.TokenUsage;
-import com.airesearch.entity.KeySource;
-import com.airesearch.entity.UsageOutcome;
+import com.airesearch.dto.BillingDtos.CreditBalanceResponse;
+import com.airesearch.dto.BillingDtos.GrantCreditsRequest;
+import com.airesearch.dto.BillingDtos.MeteredOperation;
+import com.airesearch.dto.BillingDtos.TokenUsage;
+import com.airesearch.entity.ProviderUsage.KeySource;
+import com.airesearch.entity.ProviderUsage.UsageOutcome;
 import com.airesearch.exception.ApplicationException;
 import com.airesearch.exception.ErrorCode;
 import com.airesearch.service.CreditService;

@@ -1,10 +1,10 @@
 package com.airesearch.controller;
 
-import com.airesearch.dto.AnswerResponse;
-import com.airesearch.dto.AskRequest;
-import com.airesearch.dto.ChatMessageResponse;
-import com.airesearch.dto.ChatSummary;
-import com.airesearch.dto.CreateChatRequest;
+import com.airesearch.dto.ChatDtos.AnswerResponse;
+import com.airesearch.dto.ChatDtos.AskRequest;
+import com.airesearch.dto.ChatDtos.ChatMessageResponse;
+import com.airesearch.dto.ChatDtos.ChatSummary;
+import com.airesearch.dto.ChatDtos.CreateChatRequest;
 import com.airesearch.security.CurrentUserId;
 import com.airesearch.service.ChatService;
 import io.swagger.v3.oas.annotations.tags.Tag;

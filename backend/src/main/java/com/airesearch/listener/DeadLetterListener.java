@@ -1,8 +1,8 @@
 package com.airesearch.listener;
 
-import com.airesearch.dto.event.AgentRunRequested;
 import com.airesearch.dto.event.EventEnvelope;
-import com.airesearch.dto.event.IngestionRequested;
+import com.airesearch.dto.event.Events.AgentRunRequested;
+import com.airesearch.dto.event.Events.IngestionRequested;
 import com.airesearch.dto.event.Topics;
 import com.airesearch.service.AgentRunService;
 import com.airesearch.service.IngestionService;

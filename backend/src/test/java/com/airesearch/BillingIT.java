@@ -4,8 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
-import com.airesearch.dto.CheckoutRequest;
-import com.airesearch.dto.CheckoutSession;
+import com.airesearch.dto.BillingDtos.CheckoutRequest;
+import com.airesearch.dto.BillingDtos.CheckoutSession;
 import com.airesearch.service.CreditService;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;

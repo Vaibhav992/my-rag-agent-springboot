@@ -52,4 +52,11 @@ public class CreditLedgerEntry {
         entry.createdAt = Instant.now();
         return entry;
     }
+
+    public enum LedgerEntryType {
+        GRANT,
+        RESERVE,
+        REFUND,
+        EXTRA_CHARGE
+    }
 }
